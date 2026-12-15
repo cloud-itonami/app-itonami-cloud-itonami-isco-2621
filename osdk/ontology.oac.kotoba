@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2621
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.archivalcuratorialisco2621.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2621")
+  (:iri-base "https://itonami.cloud/ns/archival-curatorial-isco-2621#")
+
+  (class :archival-curatorial-isco-2621/ArchivalCollectionItem
+    (:extends [:kotoba/Resource])
+    (:implements [:archival-curatorial-isco-2621/DomainGovernedArtifact])
+    (:primary-key :archival-curatorial-isco-2621/entityId)
+    (:required [:archival-curatorial-isco-2621/entityId :archival-curatorial-isco-2621/itemTitle :archival-curatorial-isco-2621/accessionNumber :archival-curatorial-isco-2621/storageLocationCode :archival-curatorial-isco-2621/accessRestrictionLevel :archival-curatorial-isco-2621/isDeaccessioned :archival-curatorial-isco-2621/accessionDate])
+    (:invariant "The governor never dispatches hardware; all :high and :safety-critical actions must pass through a GovernorGateDecision before execution.")
+    (:meaning "independent-gatekeeper"))
+
+  (class :archival-curatorial-isco-2621/EnvironmentalConditionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:archival-curatorial-isco-2621/DomainGovernedArtifact])
+    (:primary-key :archival-curatorial-isco-2621/entityId)
+    (:required [:archival-curatorial-isco-2621/entityId :archival-curatorial-isco-2621/sensorZoneCode :archival-curatorial-isco-2621/temperatureCelsius :archival-curatorial-isco-2621/relativeHumidityPercent :archival-curatorial-isco-2621/lightExposureLux :archival-curatorial-isco-2621/isWithinPreservationThreshold :archival-curatorial-isco-2621/measuredAt])
+    (:invariant "The actor may propose actions but cannot unilaterally execute safety-critical operations; it must route through the governor gate.")
+    (:meaning "proposing-agent"))
+
+  (class :archival-curatorial-isco-2621/CataloguingEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:archival-curatorial-isco-2621/DomainGovernedArtifact])
+    (:primary-key :archival-curatorial-isco-2621/entityId)
+    (:required [:archival-curatorial-isco-2621/entityId :archival-curatorial-isco-2621/descriptiveTitle :archival-curatorial-isco-2621/creatorStatement :archival-curatorial-isco-2621/dateRangeStart :archival-curatorial-isco-2621/dateRangeEnd :archival-curatorial-isco-2621/physicalDescription :archival-curatorial-isco-2621/isVerified])
+    (:invariant "Any EnvironmentalConditionRecord where isWithinPreservationThreshold is false must trigger an alert and suspend retrieval tasks for affected")
+    (:meaning "environmental-sentinel"))
+
+  (class :archival-curatorial-isco-2621/GovernorGateDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:archival-curatorial-isco-2621/DomainGovernedArtifact])
+    (:primary-key :archival-curatorial-isco-2621/entityId)
+    (:required [:archival-curatorial-isco-2621/entityId :archival-curatorial-isco-2621/actionProposalId :archival-curatorial-isco-2621/decisionOutcome :archival-curatorial-isco-2621/governorRationale :archival-curatorial-isco-2621/riskClassification :archival-curatorial-isco-2621/decidedAt])
+    (:invariant "Every AccessAuditLedgerEntry must be hash-chained to the previous entry; a broken chain invalidates the entire ledger from the break point.")
+    (:meaning "audit-trail"))
+
+  (class :archival-curatorial-isco-2621/RobotRetrievalTask
+    (:extends [:kotoba/Resource])
+    (:implements [:archival-curatorial-isco-2621/DomainGovernedArtifact])
+    (:primary-key :archival-curatorial-isco-2621/entityId)
+    (:required [:archival-curatorial-isco-2621/entityId :archival-curatorial-isco-2621/targetItemId :archival-curatorial-isco-2621/taskStatus :archival-curatorial-isco-2621/dispatchedByActorId :archival-curatorial-isco-2621/retrievalDurationSeconds :archival-curatorial-isco-2621/dispatchedAt])
+    (:invariant "A CataloguingEntry cannot be marked isVerified until all required descriptive fields (descriptiveTitle, creatorStatement, physicalDescriptio")
+    (:meaning "description-validator"))
+
+  (class :archival-curatorial-isco-2621/AccessAuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:archival-curatorial-isco-2621/DomainGovernedArtifact])
+    (:primary-key :archival-curatorial-isco-2621/entityId)
+    (:required [:archival-curatorial-isco-2621/entityId :archival-curatorial-isco-2621/accessedItemId :archival-curatorial-isco-2621/accessorIdentity :archival-curatorial-isco-2621/authorizationBasis :archival-curatorial-isco-2621/isTamperEvident :archival-curatorial-isco-2621/accessedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable ledger record documenting who accessed a collection item and under what authorization."))
+
+  (relation :archival-curatorial-isco-2621/hasCataloguingEntry
+    (:from :archival-curatorial-isco-2621/ArchivalCollectionItem)
+    (:to :archival-curatorial-isco-2621/CataloguingEntry)
+    (:foreign-key :archival-curatorial-isco-2621/entityId))
+
+  (relation :archival-curatorial-isco-2621/monitoredByConditionRecord
+    (:from :archival-curatorial-isco-2621/ArchivalCollectionItem)
+    (:to :archival-curatorial-isco-2621/EnvironmentalConditionRecord)
+    (:foreign-key :archival-curatorial-isco-2621/entityId))
+
+  (relation :archival-curatorial-isco-2621/gatedByDecision
+    (:from :archival-curatorial-isco-2621/RobotRetrievalTask)
+    (:to :archival-curatorial-isco-2621/GovernorGateDecision)
+    (:foreign-key :archival-curatorial-isco-2621/entityId))
+
+  (relation :archival-curatorial-isco-2621/loggedInAuditLedger
+    (:from :archival-curatorial-isco-2621/ArchivalCollectionItem)
+    (:to :archival-curatorial-isco-2621/AccessAuditLedgerEntry)
+    (:foreign-key :archival-curatorial-isco-2621/entityId))
+
+  (relation :archival-curatorial-isco-2621/targetedForRetrieval
+    (:from :archival-curatorial-isco-2621/ArchivalCollectionItem)
+    (:to :archival-curatorial-isco-2621/RobotRetrievalTask)
+    (:foreign-key :archival-curatorial-isco-2621/entityId))
+
+  (action :archival-curatorial-isco-2621/accession-new-item
+    (:target :archival-curatorial-isco-2621/ArchivalCollectionItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new physical item into the archival collection, assigning an accession number and initial storage location."))
+
+  (action :archival-curatorial-isco-2621/deaccession-item
+    (:target :archival-curatorial-isco-2621/ArchivalCollectionItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a collection item as deaccessioned. This is a safety-critical action requiring governor gate approval."))
+
+  (action :archival-curatorial-isco-2621/dispatch-retrieval-task
+    (:target :archival-curatorial-isco-2621/RobotRetrievalTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatch a robot retrieval task to fetch or return a specific collection item from storage."))
+
+  (action :archival-curatorial-isco-2621/record-environmental-reading
+    (:target :archival-curatorial-isco-2621/EnvironmentalConditionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a new environmental condition reading captured by the collection-handling robot sensor."))
+
+  (action :archival-curatorial-isco-2621/approve-gate-decision
+    (:target :archival-curatorial-isco-2621/GovernorGateDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue a governor approval for a pending high-risk or safety-critical action proposal."))
+
+  (action :archival-curatorial-isco-2621/log-access-event
+    (:target :archival-curatorial-isco-2621/AccessAuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append a tamper-evident entry to the access audit ledger recording an item access."))
+
+)
