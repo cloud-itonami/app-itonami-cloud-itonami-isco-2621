@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ArchivalCollectionItem } from './ArchivalCollectionItem.js';
+import type { Isco2621SchemeEntry } from './Isco2621SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EnvironmentalConditionRecord {
+export namespace Isco2621Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isWithinPreservationThreshold'
-    | 'lightExposureLux'
-    | 'measuredAt'
-    | 'relativeHumidityPercent'
-    | 'sensorZoneCode'
-    | 'temperatureCelsius'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly collectionItem: $SingleLinkAccessor<ArchivalCollectionItem>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2621SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,12 +58,6 @@ export namespace EnvironmentalConditionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,39 +70,39 @@ export namespace EnvironmentalConditionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsWithinPreservationThreshold'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isWithinPreservationThreshold: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LightExposureLux'
+     *   display name: 'ReceiptId'
      */
-    readonly lightExposureLux: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly measuredAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelativeHumidityPercent'
+     *   display name: 'RootCid'
      */
-    readonly relativeHumidityPercent: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SensorZoneCode'
+     *   display name: 'SchemeEntryId'
      */
-    readonly sensorZoneCode: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TemperatureCelsius'
+     *   display name: 'StorageBackend'
      */
-    readonly temperatureCelsius: $PropType['double'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace EnvironmentalConditionRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EnvironmentalConditionRecord, EnvironmentalConditionRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2621Receipt, Isco2621Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnvironmentalConditionRecord.Props = keyof EnvironmentalConditionRecord.Props,
-  > = $Osdk.Instance<EnvironmentalConditionRecord, OPTIONS, K>;
+    K extends keyof Isco2621Receipt.Props = keyof Isco2621Receipt.Props,
+  > = $Osdk.Instance<Isco2621Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnvironmentalConditionRecord.Props = keyof EnvironmentalConditionRecord.Props,
+    K extends keyof Isco2621Receipt.Props = keyof Isco2621Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EnvironmentalConditionRecord extends $ObjectTypeDefinition {
+export interface Isco2621Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EnvironmentalConditionRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2621Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EnvironmentalConditionRecord.ObjectSet;
-    props: EnvironmentalConditionRecord.Props;
-    linksType: EnvironmentalConditionRecord.Links;
-    strictProps: EnvironmentalConditionRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EnvironmentalConditionRecord';
-    description: 'A sensor reading captured by the collection-handling robot for temperature, humidity, or light exposure in a storage area.';
-    displayName: 'Environmental Condition Record';
+    objectSet: Isco2621Receipt.ObjectSet;
+    props: Isco2621Receipt.Props;
+    linksType: Isco2621Receipt.Links;
+    strictProps: Isco2621Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2621Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2621.';
+    displayName: 'ISCO-2621 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface EnvironmentalConditionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      collectionItem: $ObjectMetadata.Link<ArchivalCollectionItem, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco2621SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,12 +193,6 @@ export interface EnvironmentalConditionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,39 +205,39 @@ export interface EnvironmentalConditionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsWithinPreservationThreshold'
+       *   display name: 'OntologyVerificationState'
        */
-      isWithinPreservationThreshold: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LightExposureLux'
+       *   display name: 'ReceiptId'
        */
-      lightExposureLux: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      measuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelativeHumidityPercent'
+       *   display name: 'RootCid'
        */
-      relativeHumidityPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SensorZoneCode'
+       *   display name: 'SchemeEntryId'
        */
-      sensorZoneCode: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TemperatureCelsius'
+       *   display name: 'StorageBackend'
        */
-      temperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,24 +250,28 @@ export interface EnvironmentalConditionRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.EnvironmentalConditionRecord';
+    rid: 'ri.Isco2621Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EnvironmentalConditionRecord = {
+export const Isco2621Receipt = {
   type: 'object',
-  apiName: 'EnvironmentalConditionRecord',
+  apiName: 'Isco2621Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EnvironmentalConditionRecord',
+    rid: 'ri.Isco2621Receipt',
   },
-} satisfies EnvironmentalConditionRecord & {
-  internalDoNotUseMetadata: { rid: string };
-} as EnvironmentalConditionRecord;
+} satisfies Isco2621Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2621Receipt;
